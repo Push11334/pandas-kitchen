@@ -249,7 +249,7 @@ function editor(old) {
   if (form.yt) r.video = youtube(form.yt) ? { type: 'youtube', id: youtube(form.yt) } : null;
 
   const isDraft = old?.status === 'draft' || !old;
-  const bar = el('div.save', {}, el('button.main', { type: 'submit' }, old && !isDraft ? 'Save changes' : 'Save recipe'), el('button', { type: 'button', onclick: () => preview() }, 'Preview'), el('button', { type: 'button', onclick: () => save('draft') }, 'Save as draft'));
+  const bar = el('div.save', {}, el('button.main', { type: 'submit' }, old && !isDraft ? 'Save changes' : 'Save recipe'), el('button', { type: 'button', onclick: () => preview() }, 'Preview'), el('button', { type: 'button', onclick: () => save('draft') }, 'Save draft'));
   const f = el('form', { noValidate: true, onsubmit: e => { e.preventDefault(); save('saved'); } },
     el('h1', {}, old ? 'Edit recipe' : 'Add a recipe'), el('p', {}, 'Only the name is needed. Fill in the rest now, or save a draft and come back.'),
     restored && el('div.note', {}, el('p', {}, 'We kept what you typed last time. Photos and videos need to be added again.'), el('button', { type: 'button', onclick: () => { dropWork(); form = null; editor(old); } }, 'Start over')),
